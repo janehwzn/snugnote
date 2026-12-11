@@ -275,8 +275,8 @@ async function savePage(id, body) {
   return it;
 }
 
-async function createPage(parent, link = true) {
-  const it = await api("POST", "/api/pages", { parent: parent || null, title: "", link });
+async function createPage(parent, link = true, template) {
+  const it = await api("POST", "/api/pages", { parent: parent || null, title: template?.title || "", link, template });
   items[it.id] = it;
   if (it.parent) {
     (children[it.parent] ||= []).push(it.id);
@@ -572,8 +572,9 @@ function showHome() {
   const recent = Object.values(items).filter((i) => i.kind === "page").sort((a, b) => (b.edited || "").localeCompare(a.edited || "")).slice(0, 25);
   $("#content").innerHTML = `<div class="static"><h1 class="title">Your workspace</h1>
     <p class="muted">${Object.keys(items).length} pages and databases. Pick one from the sidebar, or press <code class="inline">/</code> to search.</p>
-    <p><button class="btn" id="home-new">+ New page</button></p>
+    <p><button class="btn" id="home-new">+ New page</button> <button class="btn" id="home-templates">Templates</button></p>
     <h3>Recently edited</h3>${recent.map((i) => `<a class="subpage" href="#/${i.id}"><span>${i.icon ? iconHTML(i.icon) : "📄"}</span><span class="label">${esc(i.title)}</span><span class="muted" style="font-weight:400;margin-left:auto">${esc(fmtDate(i.edited))}</span></a>`).join("")}</div>`;
+  $("#home-templates").onclick = () => window.SnugTemplates.open();
   $("#home-new").onclick = () => newPageFromSidebar(null);
 }
 
