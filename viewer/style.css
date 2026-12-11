@@ -314,3 +314,7 @@ dialog.local-templates { margin: 6vh auto; width: min(860px, calc(100% - 32px));
 .template-preview { max-height: 47vh; overflow: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; }
 .template-preview .static { padding: 12px 18px; }
 .template-use { margin-top: 12px; }
+
+dialog.assistant-dialog { margin: 8vh auto; width: min(590px, calc(100% - 32px)); max-height: 84vh; overflow: auto; }
+.assistant-config label { display: block; font-weight: 600; margin: 12px 0 6px; }
+.assistant-config textarea, .assistant-config pre { box-sizing: border-box; width: 100%; padding: 8px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }

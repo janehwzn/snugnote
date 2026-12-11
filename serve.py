@@ -297,6 +297,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         try:
             if parts[:2] == ["api", "import"]:
                 return self.import_api(method, parts[2:])
+            if parts == ["api", "assistant", "config"] and method == "GET":
+                return self.reply({"command": sys.executable, "args": [str(ROOT / "mcp_local.py")],
+                                   "env": {"PORT": str(PORT)}})
             with LOCK:
                 STORE.refresh()
                 if parts == ["api", "assistant"] and method == "POST":

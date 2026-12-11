@@ -49,7 +49,7 @@ subscription to read your own notes, on someone else's server, behind a login.
 **Snugnote is the personal-notebook part of Notion, running on your own computer:**
 
 - 🆓 **Free forever.** No plans, no seat limits, no upgrade prompts.
-- 🔒 **Private by default.** Your notes never leave your machine. No telemetry, no account.
+- 🔒 **Private by default.** Your notes are stored on your machine. No telemetry or account is required.
 - ✈️ **Works offline.** On a plane, in a cabin, or when the Wi-Fi is down.
 - 📦 **Your data is just files.** Back it up with Time Machine, Dropbox, a USB stick or git.
 - 🚚 **Bring your Notion history.** Import every page, subpage, database and image in one go.
@@ -106,6 +106,12 @@ Your browser opens at **http://localhost:8765** with a welcome page and a few ex
 Click **＋ New page** and start writing.
 
 > **On a Mac?** Just double-click **`Open Snugnote.command`** in Finder.
+
+## Connect AI tools
+
+Start Snugnote Local, then choose **Connect AI tools** in the sidebar. Copy the generated MCP configuration into the `mcpServers` section of your Claude Desktop settings, or use the displayed command in Claude Code or Codex. The assistant can search, read, and create notes. Keep Snugnote running while it uses the tools.
+
+ChatGPT uses a [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) when connecting to a private local server. If your workspace supports tunnels, configure its client to launch the displayed stdio command, then choose the tunnel when adding the custom MCP server in ChatGPT. Notes retrieved by an assistant can be sent to its provider.
 
 ## 🚚 Bring your Notion workspace
 
