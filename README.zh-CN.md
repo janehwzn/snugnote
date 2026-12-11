@@ -46,7 +46,7 @@ Notion 很好用。但如果你主要拿它当**个人笔记本**，就等于每
 **Snugnote 就是 Notion 里“个人笔记本”的那部分，运行在你自己的电脑上：**
 
 - 🆓 **永久免费**：没有套餐，没有升级提示
-- 🔒 **隐私优先**：笔记不离开你的电脑，没有数据收集，不需要账号
+- 🔒 **隐私优先**：笔记默认保存在你的电脑，无需账号或遥测
 - ✈️ **离线可用**：飞机上、山里、断网时都能用
 - 📦 **数据就是文件**：可以用 Time Machine、iCloud、U 盘或 git 随意备份
 - 🚚 **带走你的 Notion 历史**：页面、子页面、数据库、图片一次性全部导入
@@ -89,6 +89,12 @@ python3 serve.py
 浏览器会打开 **http://localhost:8765**，里面有一个欢迎页和几个示例页面。
 
 > **Mac 用户**：在访达里直接双击 **`Open Snugnote.command`** 即可。
+
+## 连接 AI 工具
+
+启动 Snugnote 本地版后，点击侧栏的 **Connect AI tools**。把生成的配置添加到 Claude Desktop 设置的 `mcpServers` 中，或在 Claude Code 或 Codex 使用显示的命令。助手可搜索、读取或新建笔记。使用这些工具时请保持 Snugnote 运行。
+
+ChatGPT 可以通过 [Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) 连接私有本地服务。如果工作区支持隧道，将隧道客户端配置为运行页面上显示的 stdio 命令，再在 ChatGPT 添加自定义 MCP 服务时选择该隧道。助手读取的笔记内容可能会发送给其服务提供方。
 
 ## 🚚 导入你的 Notion
 
