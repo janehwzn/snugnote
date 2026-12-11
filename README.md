@@ -2,6 +2,18 @@
 
 # 📝 Snugnote
 
+## ✨ Try Snugnote on the web for free
+
+**Open Snugnote in your browser and start your notebook in minutes.** Just sign in with Google Drive or Dropbox. Your notes live in your own cloud storage.
+
+### [Start free at snugnote.app →](https://snugnote.app/)
+
+<a href="https://snugnote.app/"><img src="docs/screenshots/snugnote-web.jpg" alt="Snugnote Web editor showing the Weekend in Kyoto notebook, its page list, and the writing toolbar. Click to open Snugnote Web." width="900"></a>
+
+---
+
+## Snugnote Local
+
 ### Your own Notion-style workspace. Free forever, offline, and on your computer.
 
 **Import your whole Notion workspace in one go and keep using it without a subscription.**<br>

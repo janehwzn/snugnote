@@ -2,6 +2,18 @@
 
 # 📝 Snugnote
 
+## ✨ 免费体验 Snugnote 网页版
+
+**打开浏览器，就能开始写你的笔记本。** 只需使用 Google Drive 或 Dropbox 登录，笔记就保存在你自己的云盘里。
+
+### [立即免费使用 snugnote.app 网页版 →](https://snugnote.app/)
+
+<a href="https://snugnote.app/"><img src="docs/screenshots/snugnote-web.jpg" alt="Snugnote 网页版的写作界面，包含京都旅行笔记、页面列表和编辑工具栏。点击打开网页版。" width="900"></a>
+
+---
+
+## Snugnote 本地版
+
 ### 属于你自己的 Notion 式笔记本：永久免费、离线可用、数据存在你自己的电脑上
 
 **一次性导入你的整个 Notion 工作区，不用再为 Notion 订阅付费。**<br>
