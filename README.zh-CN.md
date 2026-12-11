@@ -90,6 +90,12 @@ python3 serve.py
 
 > **Mac 用户**：在访达里直接双击 **`Open Snugnote.command`** 即可。
 
+在侧栏或工作区首页点击 **Templates**，可以预览并创建日记、计划表等模板页面。
+
+## 语音记笔记
+
+打开页面，点击工具栏里的 **Voice note** 或者空白行旁的麦克风。说完后点击 **Done**，语音会转成当前笔记中的可编辑文字。第一次使用需要下载约 77 MB 的 Whisper 模型，录音由浏览器在本机转写。
+
 ## 连接 AI 工具
 
 启动 Snugnote 本地版后，点击侧栏的 **Connect AI tools**。把生成的配置添加到 Claude Desktop 设置的 `mcpServers` 中，或在 Claude Code 或 Codex 使用显示的命令。助手可搜索、读取或新建笔记。使用这些工具时请保持 Snugnote 运行。
