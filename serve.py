@@ -78,7 +78,7 @@ class Store:
 
     # --- operations ---
 
-    def create(self, parent, title, link, template=None):
+    def create(self, parent, title, link, template=None, blocks=None):
         pid = str(uuid.uuid4())
         if parent and parent in self.items:
             parent_obj = {"type": "page_id", "page_id": parent}
@@ -91,7 +91,8 @@ class Store:
             "parent": parent_obj, "icon": None, "cover": None, "archived": False,
             "properties": {"title": {"id": "title", "type": "title", "title": text_rt(title)}},
         }
-        blocks = []
+        if blocks is None:
+            blocks = []
         if template:
             page["icon"] = {"type": "emoji", "emoji": template["icon"]}
             page["cover"] = {"type": "external", "external": {"url": template["cover"]}}
@@ -298,6 +299,19 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return self.import_api(method, parts[2:])
             with LOCK:
                 STORE.refresh()
+                if parts == ["api", "assistant"] and method == "POST":
+                    if self.headers.get("Host") != f"127.0.0.1:{PORT}" or self.headers.get("Origin"):
+                        return self.reply({"error": "Only the local MCP adapter can use this endpoint"}, 403)
+                    if int(self.headers.get("Content-Length", 0)) > 512000:
+                        return self.reply({"error": "Tool request is too large"}, 413)
+                    from mcp_local import run_tool
+                    try:
+                        arguments = json.loads(self.body())
+                        if not isinstance(arguments, dict):
+                            raise ValueError("Invalid tool request")
+                        return self.reply(run_tool(STORE, arguments))
+                    except ValueError as e:
+                        return self.reply({"error": str(e)}, 400)
                 if parts[:2] == ["api", "pages"] and len(parts) == 2 and method == "POST":
                     b = json.loads(self.body() or b"{}")
                     template = b.get("template")
