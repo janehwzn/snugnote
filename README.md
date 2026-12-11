@@ -107,6 +107,12 @@ Click **＋ New page** and start writing.
 
 > **On a Mac?** Just double-click **`Open Snugnote.command`** in Finder.
 
+Use **Templates** in the sidebar or workspace home to preview and create planners, journals, and more.
+
+## Take a voice note
+
+Open a page and choose **Voice note** in the page toolbar or use the microphone on an empty line. Speak, then choose **Done** to insert editable text. The first use downloads the Whisper model (about 77 MB). Your browser transcribes the recording on this device.
+
 ## Connect AI tools
 
 Start Snugnote Local, then choose **Connect AI tools** in the sidebar. Copy the generated MCP configuration into the `mcpServers` section of your Claude Desktop settings, or use the displayed command in Claude Code or Codex. The assistant can search, read, and create notes. Keep Snugnote running while it uses the tools.

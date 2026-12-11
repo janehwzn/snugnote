@@ -318,3 +318,30 @@ dialog.local-templates { margin: 6vh auto; width: min(860px, calc(100% - 32px));
 dialog.assistant-dialog { margin: 8vh auto; width: min(590px, calc(100% - 32px)); max-height: 84vh; overflow: auto; }
 .assistant-config label { display: block; font-weight: 600; margin: 12px 0 6px; }
 .assistant-config textarea, .assistant-config pre { box-sizing: border-box; width: 100%; padding: 8px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+
+.voice-mic {
+  position: fixed; z-index: 40; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+  display: grid; place-items: center; background: var(--bg); box-shadow: 0 2px 9px #0002; font-size: 15px; line-height: 1; cursor: pointer;
+}
+.voice-mic:hover, .voice-mic:focus-visible { opacity: 1; transform: scale(1.08); border-color: var(--accent); box-shadow: 0 3px 10px #0003; outline: none; }
+.voice-mic[hidden] { display: none; }
+.voice-pill {
+  position: fixed; left: 50%; bottom: 24px; z-index: 320; transform: translateX(-50%); display: flex; align-items: center; gap: 12px;
+  max-width: calc(100vw - 32px); padding: 10px 10px 10px 18px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg); box-shadow: 0 6px 24px #0003; font-size: 14px; color: var(--text);
+}
+.voice-pill.busy { padding-right: 20px; }
+.vp-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex: none; animation: vp-pulse 1.4s ease-in-out infinite; }
+@keyframes vp-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 45%, transparent); } 50% { box-shadow: 0 0 0 7px transparent; } }
+.vp-t { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vp-time { font-variant-numeric: tabular-nums; color: var(--muted); }
+.vp-level { display: inline-flex; align-items: center; gap: 3px; height: 20px; }
+.vp-level i { display: block; width: 3px; height: 20px; border-radius: 2px; background: var(--accent); transform: scaleY(.15); transition: transform 80ms linear; }
+.voice-pill .vp-done { height: 32px; }
+.voice-pill .vp-x { width: 30px; height: 30px; padding: 0; color: var(--muted); }
+.vp-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); flex: none; animation: vp-spin .8s linear infinite; }
+@keyframes vp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .vp-dot, .vp-spin { animation: none; } }
+
+.assistant-dialog textarea { width: 100%; }
+@media (max-width: 480px) { .voice-pill { gap: 7px; } .vp-level { display: none; } }
