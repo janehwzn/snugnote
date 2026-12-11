@@ -8,7 +8,12 @@
 
 ### [立即免费使用 snugnote.app 网页版 →](https://snugnote.app/)
 
-<a href="https://snugnote.app/"><img src="docs/screenshots/snugnote-web.jpg" alt="Snugnote 网页版的写作界面，包含京都旅行笔记、页面列表和编辑工具栏。点击打开网页版。" width="900"></a>
+<a href="https://snugnote.app/"><img src="docs/screenshots/snugnote-web-demo.gif" alt="Snugnote 网页版动图演示：挑选模板、迁移 Notion 笔记、通过 MCP 连接 AI 工具，以及将语音转成文字笔记。" width="820"></a>
+
+**[多种模板](https://snugnote.app/blog/templates)** · 从每日日记、周计划、旅行计划或项目计划开始。<br>
+**[从 Notion 迁移](https://snugnote.app/migrate-from-notion)** · 把已有的页面和数据库导入 Snugnote。<br>
+**[通过 MCP 连接 AI 工具](https://snugnote.app/blog/connect-ai-assistants)** · 连接 Claude 或 ChatGPT，按你的要求搜索、阅读和保存笔记。<br>
+**[语音记笔记](https://snugnote.app/blog/voice-notes)** · 对着编辑器说话，自动转成可编辑的文字。
 
 ---
 

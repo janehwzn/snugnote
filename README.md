@@ -8,7 +8,12 @@
 
 ### [Start free at snugnote.app →](https://snugnote.app/)
 
-<a href="https://snugnote.app/"><img src="docs/screenshots/snugnote-web.jpg" alt="Snugnote Web editor showing the Weekend in Kyoto notebook, its page list, and the writing toolbar. Click to open Snugnote Web." width="900"></a>
+<a href="https://snugnote.app/"><img src="docs/screenshots/snugnote-web-demo.gif" alt="Animated Snugnote Web demo showing the template gallery, Notion migration, the MCP connection walkthrough, and voice-to-text notes." width="820"></a>
+
+**[Templates](https://snugnote.app/blog/templates)** · Start with a daily journal, weekly planner, travel planner, or project plan.<br>
+**[Migrate from Notion](https://snugnote.app/migrate-from-notion)** · Bring your existing pages and databases into Snugnote.<br>
+**[AI tools via MCP](https://snugnote.app/blog/connect-ai-assistants)** · Connect Claude or ChatGPT to search, read, and save notes when you ask.<br>
+**[Voice notes](https://snugnote.app/blog/voice-notes)** · Speak into the editor and turn your words into editable notes.
 
 ---
 
