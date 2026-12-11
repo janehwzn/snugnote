@@ -78,7 +78,7 @@ class Store:
 
     # --- operations ---
 
-    def create(self, parent, title, link):
+    def create(self, parent, title, link, template=None):
         pid = str(uuid.uuid4())
         if parent and parent in self.items:
             parent_obj = {"type": "page_id", "page_id": parent}
@@ -91,9 +91,14 @@ class Store:
             "parent": parent_obj, "icon": None, "cover": None, "archived": False,
             "properties": {"title": {"id": "title", "type": "title", "title": text_rt(title)}},
         }
+        blocks = []
+        if template:
+            page["icon"] = {"type": "emoji", "emoji": template["icon"]}
+            page["cover"] = {"type": "external", "external": {"url": template["cover"]}}
+            blocks = template["blocks"]
         self.items[pid] = {"id": pid, "kind": "page", "title": title or "Untitled", "parent": parent, "pos": pos,
                            "parent_type": parent_obj["type"], "icon": None, "edited": page["last_edited_time"]}
-        self.save_page({"page": page, "blocks": []})
+        self.save_page({"page": page, "blocks": blocks})
         if link and parent and self.items[parent]["kind"] == "page":
             pd = self.load_page(parent)
             pd["blocks"].append({"object": "block", "id": pid, "type": "child_page", "child_page": {"title": title}, "has_children": False})
@@ -295,7 +300,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 STORE.refresh()
                 if parts[:2] == ["api", "pages"] and len(parts) == 2 and method == "POST":
                     b = json.loads(self.body() or b"{}")
-                    return self.reply(STORE.create(b.get("parent"), b.get("title", ""), b.get("link", True)))
+                    template = b.get("template")
+                    if template is not None and (
+                        not isinstance(template, dict) or not isinstance(template.get("blocks"), list)
+                        or not isinstance(template.get("icon"), str)
+                        or not isinstance(template.get("cover"), str)
+                        or not re.fullmatch(r"/viewer/templates/covers/[a-z0-9-]+[.]svg", template["cover"])
+                    ):
+                        return self.reply({"error": "Invalid template"}, 400)
+                    return self.reply(STORE.create(b.get("parent"), b.get("title", ""), b.get("link", True), template))
                 if parts[:2] == ["api", "pages"] and len(parts) == 4 and parts[3] == "markdown" and method == "GET":
                     from export_md import page_markdown
                     pid = parts[2]
